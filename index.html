@@ -807,5 +807,51 @@ if (GIRIKA.isFirstRun()) show("settings"); else show(["post","video","bgremover"
   document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&root.dataset.bar==="hidden") set("normal"); });
 })();
 </script>
+<style id="rs-mint-home">
+/* mint accent for the home page and brand settings (matches the editors) */
+:root,:root[data-theme="dark"],:root[data-theme="light"],:root[data-theme="system"]{--accent:#5EDDBA;--on-accent:#062a21;--clay:#5EDDBA;--clay-lt:#7FE8CA;--mint-grad:linear-gradient(135deg,#7CE9CB,#43C6A3)}
+:root[data-theme="dark"]{--deodar:#5EDDBA}
+@media (prefers-color-scheme:dark){:root[data-theme="system"]{--deodar:#5EDDBA}}
+:root[data-theme="light"]{--deodar:#1F9E80}
+.rs-sp-head,.rs-sp-head::before{background:#5EDDBA}
+.hero h1 em,.setup-intro h1 em{color:var(--accent);font-style:italic}
+/* top bar */
+.tabs button[aria-pressed="true"]{background:rgba(94,221,186,.16);color:var(--lime);box-shadow:inset 0 -2px 0 var(--accent)}
+.mode-sw button[aria-pressed="true"]{background:var(--mint-grad);color:var(--on-accent)}
+.tabs button:hover:not([aria-pressed="true"]){background:rgba(94,221,186,.12);color:var(--lime)}
+.mode-sw button:hover:not([aria-pressed="true"]){background:rgba(94,221,186,.16);color:var(--lime)}
+.bsw-btn:hover,.bsw-btn[aria-expanded="true"]{background:rgba(94,221,186,.16);border-color:rgba(94,221,186,.5)}
+.bsw-menu button:hover{background:color-mix(in srgb,var(--heading) 8%,var(--surface))}
+.bsw-menu .on{background:rgba(94,221,186,.14)}
+/* buttons, chips, cards: one flat hover system */
+.btn,.chip,.qcard,.card,.bcard,.pal,.tabs button,.mode-sw button,.bsw-btn,.bsw-menu button,.steps span{transition:background-color .15s,border-color .15s,color .15s,box-shadow .15s,filter .15s}
+.btn.primary,.btn.primary:hover,.btn.primary:focus,.btn.primary:active{background:var(--mint-grad)!important;color:var(--on-accent)!important;border-color:transparent!important;font-weight:700}
+.btn.primary:hover:not(:disabled){filter:brightness(1.08);box-shadow:0 4px 14px rgba(94,221,186,.3)}
+.btn.primary:active:not(:disabled){filter:brightness(.93);box-shadow:none}
+.btn:not(.primary):hover:not(:disabled):not(.ghost){background:color-mix(in srgb,var(--heading) 9%,var(--soft))!important;border-color:color-mix(in srgb,var(--accent) 55%,var(--line))!important;color:var(--heading)}
+.setup-intro .btn.ghost:hover{background:rgba(94,221,186,.14);border-color:rgba(94,221,186,.6);color:var(--lime)}
+.btn:not(.primary):active:not(:disabled){background:color-mix(in srgb,#000 14%,var(--soft))!important}
+.chip[aria-pressed="true"],:root[data-theme="dark"] .chip[aria-pressed="true"]{background:var(--mint-grad)!important;color:var(--on-accent)!important;border-color:transparent!important}
+.chip:not([aria-pressed="true"]):hover{background:color-mix(in srgb,var(--heading) 9%,var(--soft))!important;border-color:color-mix(in srgb,var(--accent) 55%,var(--line))}
+.chip[aria-pressed="true"]:hover{filter:brightness(1.07)}
+.qcard:hover,.card:hover,.pal:hover{border-color:var(--accent);box-shadow:none;background:color-mix(in srgb,var(--heading) 5%,var(--surface))}
+.qcard.star{background:linear-gradient(135deg,#17352d,#0f2620)}
+.qcard.star svg,.qcard svg{color:var(--accent)}
+.qcard.star b{color:#fff}
+/* brand settings */
+.bcard.on{border-color:var(--accent);box-shadow:0 0 0 2px rgba(94,221,186,.3)}
+.bcard:hover:not(.on){border-color:color-mix(in srgb,var(--accent) 60%,var(--line))}
+.badge{background:var(--mint-grad);color:var(--on-accent)}
+.tag.vid{background:var(--mint-grad);color:var(--on-accent)}
+.steps span.on{background:var(--mint-grad);color:var(--on-accent)}
+.steps span.done{background:rgba(94,221,186,.16);color:var(--accent)}
+.fld input:hover,.fld select:hover,.cbox input[type=text]:hover{border-color:color-mix(in srgb,var(--accent) 55%,var(--line))}
+.fld input:focus,.fld select:focus,.cbox input[type=text]:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(94,221,186,.2);outline:none}
+.cbox input[type=color]:hover,.lprev:hover{border-color:var(--accent)}
+.lprev{transition:border-color .15s,background .15s}
+input[type=checkbox],input[type=radio],input[type=range]{accent-color:var(--accent)}
+:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent)!important;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.btn,.chip,.qcard,.card,.bcard{transition:none!important}}
+</style>
 </body>
 </html>

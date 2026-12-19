@@ -15,7 +15,7 @@ Reel Studio is a browser-only video and social editor. There is no build step, n
 - Never write personal details, such as the owner's email, into outside services or into files that get shared.
 
 ## Files
-- `index.html`: the home shell. It holds the brand bar, the tabs, and an iframe for each tool. The bar can be compacted or hidden (state key `reelstudio-shell-bar`; `Esc` brings it back). It has a Guide link.
+- `index.html`: the home shell. Its mint theme (home, brand settings and splash) is the `rs-mint-home` block at the end. The brand preview colours are the user's own brand data and are not themed. It holds the brand bar, the tabs, and an iframe for each tool. The bar can be compacted or hidden (state key `reelstudio-shell-bar`; `Esc` brings it back). It has a Guide link.
 - `video.html`: the main editor (about 15k lines). Timeline, canvas, captions, plots, speed ramps, text, export.
 - `post.html`: social post and flyer editor (upgraded the same way, see below). It still loads Google Fonts from a CDN; that was already there.
 - `bg-remover.html`: background removal that runs on the device.
@@ -47,7 +47,7 @@ Other changes made inside the main script:
 
 ## How `post.html` was upgraded
 Two blocks sit before `</body>`: `pv-skin` (CSS) and `pv-js` (script). They are additive. Nothing was removed.
-- Mint accent (`#5EDDBA`) replaces the yellow, in all themes. Dark is the default when no theme is saved. Hover, press and focus effects match the video editor.
+- Mint accent (`#5EDDBA`) replaces the yellow, in all themes. Dark is the default when no theme is saved. Hover, press and focus effects match the video editor (one shared `rs-hover` block at the end of each editor file; it uses `!important` to beat the old brown and yellow hover rules).
 - Floating rounded cards for the left panel, preview and right panel (screens wider than 1180px only).
 - Every panel `.group` became a collapsible section (`.group.isec`) with a line icon that follows the accent colour. State is saved under `reelstudio-post-ui`. A sticky row of jump chips sits at the top of each panel.
 - Drag-resize for the left and right panels (CSS vars `--lw` and `--rw`; saved as `reelstudio-post--lw` and `reelstudio-post--rw`; double-click a handle to reset).
