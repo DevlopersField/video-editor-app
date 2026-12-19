@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script>try{var t=localStorage.getItem("reelstudio-theme");document.documentElement.dataset.theme=t==="light"||t==="dark"?t:"system";}catch(e){document.documentElement.dataset.theme="system";}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reel Studio Video Editor Guide</title>
+<meta name="description" content="Step-by-step guide to the Reel Studio video editor: workspace, timeline, speed ramping with keyframes, search, layout, export and shortcuts, with screenshots.">
+<style>
+:root{--bg:#f4f1ec;--surface:#fff;--soft:#e9e5de;--ink:#1c2128;--muted:#5e6773;--line:#dad5cc;--heading:#1b1d21;--accent:#f2c230;--teal:#0fb99a;--code:#eee9e0;--note:#fff7de;--noteline:#e6c85a;--tip:#e4f7f2;--tipline:#7fd8c4;--warn:#fdeceb;--warnline:#f0a29b;--shadow:0 8px 28px rgba(20,28,38,.12);color-scheme:light}
+:root[data-theme="dark"]{--bg:#12161b;--surface:#1b2027;--soft:#252b33;--ink:#d7dce2;--muted:#98a2ae;--line:#323a44;--heading:#f1f3f5;--code:#252b33;--note:#2d2814;--noteline:#7b6a22;--tip:#12302a;--tipline:#1f7a67;--warn:#35201f;--warnline:#8a423c;--shadow:0 8px 28px rgba(0,0,0,.45);color-scheme:dark}
+@media (prefers-color-scheme:dark){:root[data-theme="system"]{--bg:#12161b;--surface:#1b2027;--soft:#252b33;--ink:#d7dce2;--muted:#98a2ae;--line:#323a44;--heading:#f1f3f5;--code:#252b33;--note:#2d2814;--noteline:#7b6a22;--tip:#12302a;--tipline:#1f7a67;--warn:#35201f;--warnline:#8a423c;--shadow:0 8px 28px rgba(0,0,0,.45);color-scheme:dark}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Manrope",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:16px;padding:0 20px;height:56px;background:#1b1d21;color:#f4f4f2}
+.top b{font-size:17px;font-weight:700;white-space:nowrap}
+.top nav{display:flex;gap:4px;margin-left:auto}
+.top a{text-decoration:none;font-weight:600;font-size:13px;padding:7px 12px;border-radius:8px;color:#c4c9cf}
+.top a:hover{background:rgba(255,255,255,.1);color:#fff}
+.top a.cta{background:linear-gradient(135deg,#2cf0c8,#13c2a0);color:#04211b;font-weight:800}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:40px;max-width:1240px;margin:0 auto;padding:32px 24px 80px}
+.toc{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding-right:8px}
+.toc h2{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.toc a{display:block;text-decoration:none;color:var(--muted);padding:6px 10px;border-radius:8px;font-size:14px;font-weight:600;border-left:2px solid transparent}
+.toc a:hover{color:var(--heading);background:var(--soft)}
+.toc a.on{color:var(--heading);border-left-color:var(--teal);background:var(--soft)}
+.toc a.sub{padding-left:22px;font-weight:500;font-size:13px}
+main{min-width:0}
+h1{font-size:40px;line-height:1.15;margin:0 0 10px;color:var(--heading);letter-spacing:-.02em}
+.lead{font-size:18px;color:var(--muted);max-width:720px;margin:0 0 26px}
+h2.sec{font-size:28px;margin:56px 0 8px;color:var(--heading);letter-spacing:-.01em;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:19px;margin:30px 0 8px;color:var(--heading)}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 16px;padding-left:22px}
+li{margin:5px 0}
+kbd{font:600 12px ui-monospace,Menlo,Consolas,monospace;background:var(--code);border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:1px 7px;white-space:nowrap}
+code{font:13px ui-monospace,Menlo,Consolas,monospace;background:var(--code);padding:1px 6px;border-radius:5px}
+figure{margin:18px 0 26px}
+figure img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);box-shadow:var(--shadow);cursor:zoom-in;background:#0d0f12}
+figure.narrow img{max-width:560px}
+figcaption{font-size:13.5px;color:var(--muted);margin-top:8px}
+.box{border-radius:12px;padding:14px 16px;margin:16px 0;border:1px solid;font-size:15px}
+.box b:first-child{display:block;margin-bottom:2px}
+.note{background:var(--note);border-color:var(--noteline)}
+.tip{background:var(--tip);border-color:var(--tipline)}
+.warn{background:var(--warn);border-color:var(--warnline)}
+.legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px 22px;padding:0;list-style:none;margin:14px 0 22px}
+.legend li{display:flex;gap:10px;align-items:flex-start;margin:0}
+.legend i{flex:0 0 24px;height:24px;border-radius:50%;background:#ff4d5a;color:#fff;font:800 13px/24px sans-serif;text-align:center;font-style:normal;margin-top:2px}
+table{width:100%;border-collapse:collapse;margin:14px 0 22px;font-size:15px;background:var(--surface);border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--soft);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+.steps{counter-reset:s;list-style:none;padding:0;margin:14px 0 20px}
+.steps>li{counter-increment:s;position:relative;padding:2px 0 2px 46px;margin:12px 0}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--teal);color:#04211b;font-weight:800;display:grid;place-items:center}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin:16px 0 8px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;text-decoration:none}
+.card:hover{border-color:var(--teal)}
+.card b{display:block;color:var(--heading);margin-bottom:4px}
+.card span{color:var(--muted);font-size:14px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0}
+summary{cursor:pointer;font-weight:700;color:var(--heading)}
+details[open] summary{margin-bottom:8px}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.85);display:grid;place-items:center;padding:24px;cursor:zoom-out}
+.lb img{max-width:100%;max-height:100%;border-radius:10px}
+footer{margin-top:60px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+@media (max-width:980px){.layout{grid-template-columns:1fr;padding:20px 16px 60px}.toc{position:static;max-height:none;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--surface)}h1{font-size:30px}h2.sec{font-size:24px}.top nav a:not(.cta){display:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <b>Reel Studio Guide</b>
+  <nav aria-label="Guide links">
+    <a href="index.html">Home</a>
+    <a href="video.html" class="cta">Open the video editor</a>
+  </nav>
+</header>
+
+<div class="layout">
+  <aside class="toc" aria-label="On this page">
+    <h2>On this page</h2>
+    <a href="#start">Quick start</a>
+    <a href="#workspace">The workspace</a>
+    <a href="#topbar">Top bar and menus</a>
+    <a href="#search">Search tools</a>
+    <a href="#left">Left panel</a>
+    <a href="#preview">Preview and scrub bar</a>
+    <a href="#timeline">Timeline tools</a>
+    <a href="#speed">Speed ramping</a>
+    <a href="#speed-where" class="sub">Where it is</a>
+    <a href="#speed-presets" class="sub">Curve presets</a>
+    <a href="#speed-keyframes" class="sub">Keyframes (Pro)</a>
+    <a href="#speed-focus" class="sub">Focus mode</a>
+    <a href="#speed-other" class="sub">Reverse and freeze</a>
+    <a href="#layout">Show, hide and resize panels</a>
+    <a href="#right">Right panel</a>
+    <a href="#export">Export</a>
+    <a href="#modes">Simple and Pro</a>
+    <a href="#keys">Shortcuts</a>
+    <a href="#faq">Troubleshooting</a>
+  </aside>
+
+  <main>
+    <h1>Video editor guide</h1>
+    <p class="lead">Everything the Reel Studio video editor does, with screenshots. It runs fully in your browser. Your photos, videos and voice never leave your computer.</p>
+
+    <div class="cards">
+      <a class="card" href="#start"><b>New here?</b><span>Make and export your first reel in 5 steps.</span></a>
+      <a class="card" href="#speed"><b>Speed ramping</b><span>Slow motion and fast forward in one clip, with no cuts.</span></a>
+      <a class="card" href="#layout"><b>Layout</b><span>Hide, show and resize panels to fit your screen.</span></a>
+      <a class="card" href="#keys"><b>Shortcuts</b><span>Work faster with the keyboard.</span></a>
+    </div>
+
+    <h2 class="sec" id="start">Quick start</h2>
+    <p>Use Chrome or Edge for the best result. They support fast MP4 export. No install, no account.</p>
+    <ol class="steps">
+      <li><b>Open the editor.</b> From the home page choose <em>Video editor</em>, or open <code>video.html</code>. Pick a format such as Reel, then choose how to start.</li>
+      <li><b>Add media.</b> In the left panel, <em>Media</em> tab, click <em>Photos</em> or <em>Video clips</em>. They appear as blocks on the timeline.</li>
+      <li><b>Arrange.</b> Drag clips to reorder them. Drag a clip edge to trim. Press <kbd>S</kbd> to split at the playhead.</li>
+      <li><b>Polish.</b> Select a clip and use the right panel: speed, colour, text and more. Add text, music or a voiceover from the left panel.</li>
+      <li><b>Export.</b> Click the teal <em>Export</em> button at the top right, then <em>Export MP4</em>. Keep the tab open until it finishes.</li>
+    </ol>
+    <div class="box tip"><b>Tip</b>Press <kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>K</kbd> and type what you want to do, for example "speed" or "split". See <a href="#search">Search tools</a>.</div>
+
+    <h2 class="sec" id="workspace">The workspace</h2>
+    <p>The editor has four areas: a left panel for adding things, the preview in the middle, an inspector on the right for the selected item, and the timeline at the bottom.</p>
+    <figure><img src="guide/img/01-overview.png" alt="Reel Studio video editor with numbered areas" loading="lazy"><figcaption>The full workspace. The numbers match the list below.</figcaption></figure>
+    <ul class="legend">
+      <li><i>1</i><span><b>Menus</b>: File, Edit, Tools, View, Help.</span></li>
+      <li><i>2</i><span><b>Search</b>: find any tool or action.</span></li>
+      <li><i>3</i><span><b>Layout</b>: choose which panels show.</span></li>
+      <li><i>4</i><span><b>Show / hide buttons</b> for Media, Inspector and Timeline.</span></li>
+      <li><i>5</i><span><b>Left panel tabs</b>: Media, Highlights, Format, Brand, Voice, Music, Effects, Plots, Text.</span></li>
+      <li><i>6</i><span><b>Preview</b> of your video.</span></li>
+      <li><i>7</i><span><b>Scrub bar</b>: drag to move through the video.</span></li>
+      <li><i>8</i><span><b>Timeline</b>: clips, text, captions, voice and music tracks.</span></li>
+      <li><i>9</i><span><b>Right panel tabs</b>: Edit, Export, Project.</span></li>
+    </ul>
+
+    <h2 class="sec" id="topbar">Top bar and menus</h2>
+    <p>Click a menu to open it. While one menu is open, hover the others to switch. Press <kbd>Esc</kbd> to close.</p>
+    <figure><img src="guide/img/02-menus.png" alt="File menu open in the top bar" loading="lazy"><figcaption>1 = menu bar. 2 = the File menu.</figcaption></figure>
+    <table>
+      <tr><th>Menu</th><th>What is inside</th></tr>
+      <tr><td><b>File</b></td><td>Home (all projects), Post studio, Open project, Save project, Save a copy, Download project file, Export MP4.</td></tr>
+      <tr><td><b>Edit</b></td><td>Undo, Redo, Split at playhead, Duplicate, Delete, Add text.</td></tr>
+      <tr><td><b>Tools</b></td><td>Speed and ramp curves, Add more (stickers, shapes, arrows), Motion scenes, Reel templates, Snap options.</td></tr>
+      <tr><td><b>View</b></td><td>Show or hide the left panel, inspector and timeline. Timeline zoom and Fit. Dark, light or system theme. Simple or Pro mode.</td></tr>
+      <tr><td><b>Help</b></td><td>Keyboard shortcuts, a privacy note and a link to this guide.</td></tr>
+    </table>
+    <p>The project name sits in the centre with a green tick. Click it to rename the project. The line under it shows short messages, for example "Saved" or a hint.</p>
+
+    <h2 class="sec" id="search">Search tools</h2>
+    <p>Do not remember where a tool is? Search for it. Click the search box, or press <kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>K</kbd>.</p>
+    <figure><img src="guide/img/03-search.png" alt="Search box with the word speed and a list of results" loading="lazy"><figcaption>1 = search box. 2 = results for "speed".</figcaption></figure>
+    <ol class="steps">
+      <li>Type a word, for example <code>speed</code>, <code>split</code>, <code>reverse</code>, <code>music</code> or <code>dark</code>.</li>
+      <li>Use <kbd>↑</kbd> <kbd>↓</kbd> to choose a result. Press <kbd>Enter</kbd> to run it, or click it.</li>
+    </ol>
+    <p>You can search editor actions, speed curves, panels and tabs, theme and mode, and help.</p>
+    <div class="box note"><b>Note</b>Actions that change a video clip, such as a speed curve, need a video clip selected on the timeline. If none is selected you will see a message.</div>
+
+    <h2 class="sec" id="left">Left panel</h2>
+    <p>Tabs run across the top of the left panel. Scroll them with the mouse wheel, drag them sideways, or click the <b>»</b> button to reach the hidden ones.</p>
+    <figure class="narrow"><img src="guide/img/04-left-panel.png" alt="Left panel with the Media tab open" loading="lazy"><figcaption>1 = tabs. 2 = tab content. 3 = the » button for more tabs.</figcaption></figure>
+    <table>
+      <tr><th>Tab</th><th>What you do there</th></tr>
+      <tr><td><b>Media</b></td><td>Add photos and video clips, before / after pairs and cutouts. Open Motion scenes, Reel templates, Text and titles, the cutout tray, or record with the front camera.</td></tr>
+      <tr><td><b>Highlights</b></td><td>Scans long drone or walkthrough clips and builds a short reel from the best moments.</td></tr>
+      <tr><td><b>Format</b></td><td>Choose the video size: Reel, Short, Story and others.</td></tr>
+      <tr><td><b>Brand</b></td><td>Brand intro and outro, small logo on clips, progress bar and audiogram.</td></tr>
+      <tr><td><b>Voice</b></td><td>Record a voiceover and clean it up with noise reduction and voice effects.</td></tr>
+      <tr><td><b>Music</b></td><td>Add background music. It lowers automatically when someone speaks.</td></tr>
+      <tr><td><b>Effects</b></td><td>Sound effects such as whooshes, pops, risers and camera clicks.</td></tr>
+      <tr><td><b>Plots</b></td><td>Outline plots and roads on photos or drone video and add 3D location markers.</td></tr>
+      <tr><td><b>Text</b></td><td>Captions and caption styles, with search across your spoken words.</td></tr>
+    </table>
+
+    <h2 class="sec" id="preview">Preview and scrub bar</h2>
+    <p>The preview shows your video at the playhead. Click anything in it to edit it. Double-click to add text.</p>
+    <ul>
+      <li><b>Scrub bar</b>: drag the white dot to jump anywhere. It follows the playhead while the video plays.</li>
+      <li><b>Play</b>: the round button, or play and pause from search. The time shows as <code>now / total</code>.</li>
+      <li><b>Go to start</b>: the button to the left of Play.</li>
+      <li><b>Toolbar above the preview</b>: Add text, Add more, Undo, Redo, Split, Sound on or off, and Preview (plays your video as it will export).</li>
+    </ul>
+
+    <h2 class="sec" id="timeline">Timeline tools</h2>
+    <p>Hover any icon to see its name. Each one is explained below.</p>
+    <figure><img src="guide/img/05-timeline-tools.png" alt="Timeline toolbar with numbered icons" loading="lazy"><figcaption>The timeline toolbar. Numbers match the table.</figcaption></figure>
+    <table>
+      <tr><th>#</th><th>Tool</th><th>What it does</th></tr>
+      <tr><td>1</td><td><b>Split</b> <kbd>S</kbd></td><td>Cuts the clip under the playhead into two clips.</td></tr>
+      <tr><td>2</td><td><b>Speed</b></td><td>Opens the speed and ramp tools for the selected video clip. See <a href="#speed">Speed ramping</a>.</td></tr>
+      <tr><td>3</td><td><b>Duplicate</b> <kbd>D</kbd></td><td>Copies the selected clip or item.</td></tr>
+      <tr><td>4</td><td><b>Delete</b> <kbd>Delete</kbd></td><td>Removes the selected clip or item.</td></tr>
+      <tr><td>5</td><td><b>Text</b></td><td>Adds a text title at the playhead.</td></tr>
+      <tr><td>6</td><td><b>Snap</b></td><td>Makes clips and the playhead stick to nearby edges. Teal means on.</td></tr>
+      <tr><td></td><td><b>Beat snap</b></td><td>Snaps cuts to the beats of your music.</td></tr>
+      <tr><td></td><td><b>Zoom slider, − + and Fit</b></td><td>Zoom the timeline in or out. Fit shows the whole video.</td></tr>
+    </table>
+    <p>Tracks, top to bottom: <b>Clips</b>, <b>Plots &amp; Roads</b>, <b>Text &amp; Titles</b>, <b>Captions</b>, <b>Voice</b>, <b>Music</b>, <b>Sound FX</b>. Drag blocks to move them. Drag a block edge to trim. Click the ruler to move the playhead.</p>
+
+    <h2 class="sec" id="speed">Speed ramping</h2>
+    <p>Speed ramping changes the speed <em>inside one clip</em>: fast, then slow motion, then fast again. You do not cut the clip into pieces. The speed changes smoothly along a curve.</p>
+
+    <h3 id="speed-where">Where it is</h3>
+    <ol class="steps">
+      <li><b>Select a video clip</b> on the Clips track. It gets a yellow outline.</li>
+      <li><b>Click the Speed icon</b> (the small gauge) in the timeline toolbar. You can also search <code>speed</code> or choose <em>Tools → Speed and ramp curves</em>.</li>
+      <li>The right panel opens on <b>Speed and drone tools</b> and highlights that section.</li>
+    </ol>
+    <figure><img src="guide/img/08-speed-button.png" alt="Speed icon in the timeline toolbar" loading="lazy"><figcaption>The Speed icon in the timeline toolbar.</figcaption></figure>
+    <figure class="narrow"><img src="guide/img/09-speed-section.png" alt="Speed and drone tools in the right panel" loading="lazy"><figcaption>1 = speed curve presets. 2 = the Edit tab. Above the presets are the plain speed buttons: 0.25x, 0.5x, 0.75x, 1x, 1.5x, 2x, 4x.</figcaption></figure>
+    <div class="box note"><b>Note</b>Plain speed (for example 2x) changes the whole clip. A curve changes the speed along the clip. You can use both together.</div>
+
+    <h3 id="speed-presets">Curve presets</h3>
+    <p>Each card shows a small picture of its curve. High on the picture is fast, low is slow. Click a card to apply it. Click <em>Normal</em> to remove the ramp.</p>
+    <figure class="narrow"><img src="guide/img/10-speed-presets.png" alt="Speed curve preset cards with Hero moment selected" loading="lazy"><figcaption>Hero moment is selected. The clip length on the timeline updates at once.</figcaption></figure>
+    <table>
+      <tr><th>Preset</th><th>What you see</th><th>Good for</th></tr>
+      <tr><td><b>Normal</b></td><td>Steady speed.</td><td>Turning the ramp off.</td></tr>
+      <tr><td><b>Hero moment</b></td><td>Fast, then slow motion, then fast.</td><td>Highlighting one moment, such as a gate opening.</td></tr>
+      <tr><td><b>Montage</b></td><td>Fast, normal, fast.</td><td>Quick tours that settle on one key view.</td></tr>
+      <tr><td><b>Slow down at the end</b></td><td>Starts quick, ends in slow motion.</td><td>A calm finish on a view.</td></tr>
+      <tr><td><b>Speed up at the end</b></td><td>Starts slow, ends fast.</td><td>Building energy.</td></tr>
+      <tr><td><b>Bullet time</b></td><td>A near freeze in the middle.</td><td>Dramatic slow-motion moments.</td></tr>
+      <tr><td><b>Smooth start and stop</b></td><td>Eases in and out.</td><td>Drone flights.</td></tr>
+      <tr><td><b>Jump cut</b></td><td>Snaps to a faster speed in the middle.</td><td>A punchy mid-clip change.</td></tr>
+      <tr><td><b>Flash in</b></td><td>Slow start, then a quick whip to fast.</td><td>Opening a clip with impact.</td></tr>
+      <tr><td><b>Flash out</b></td><td>Fast start, then a drop to slow.</td><td>Ending a clip softly.</td></tr>
+      <tr><td><b>Pulse</b></td><td>Slow, fast, slow, fast.</td><td>Music-style rhythm.</td></tr>
+    </table>
+    <div class="box tip"><b>Watch the length</b>Faster parts make the clip shorter on the timeline. Slower parts make it longer. The note under the speed tools shows the new length.</div>
+
+    <h3 id="speed-keyframes">Draw your own curve with keyframes (Pro)</h3>
+    <p>Switch to <b>Pro</b> mode at the top right. Then, with a preset chosen, click <em>Edit this curve with keyframes</em>. The curve becomes editable.</p>
+    <figure class="narrow"><img src="guide/img/11-speed-keyframes.png" alt="Speed keyframe editor with draggable dots" loading="lazy"><figcaption>1 = the curve editor. 2 = the + Keyframe at playhead button.</figcaption></figure>
+    <ul>
+      <li>The <b>dashed line</b> is normal speed (1x). Above it is faster. Below it is slower. The labels 0.5x, 1x, 2x and 4x are on the right.</li>
+      <li><b>Drag a dot</b> up or down to change the speed. Drag a middle dot left or right to change when it happens.</li>
+      <li><b>Click empty space</b> on the curve to add a keyframe there.</li>
+      <li><b>Double-click a dot</b> to remove it. The two end dots stay.</li>
+      <li><b>+ Keyframe at playhead</b> adds a dot exactly where the playhead is. Move the playhead first, then click.</li>
+      <li>The white line is the playhead. The text "Playhead speed" shows the speed at that moment.</li>
+      <li>The preset buttons below the curve start you from another shape.</li>
+    </ul>
+    <p>Pro mode also adds a <b>Custom speed</b> slider (0.1x to 8x) and a <b>Speed ramp</b> list.</p>
+
+    <h3 id="insp-org">Right panel: sections and jump chips</h3>
+    <p>When you select a clip, the Edit tab is grouped into sections: <b>Trim</b>, <b>Sound</b>, <b>Speed</b>, <b>Colour and frame</b>, <b>Text on this clip</b>, <b>Plot highlight</b>, <b>Spotlight</b>, <b>Highlight a region</b>, <b>Cutout highlight</b>, <b>Transition</b> and <b>Clip actions</b>. Click a section title to open or close it. The app remembers which ones you keep open.</p>
+    <ul>
+      <li>The chip row at the top jumps to a section and opens it. <b>Collapse all</b> and <b>Expand all</b> are at the end of the row.</li>
+      <li>Plot highlight has the same layout: <b>Size and name</b>, <b>Line and fill colour</b>, then the drone tracking and other cards.</li>
+    </ul>
+
+    <h3 id="text-fx">Text effects studio</h3>
+    <p>Open it from the <b>Text</b> tab (Text styles), <em>Tools → Text effects studio</em>, or search <code>text effects</code>. Styles are in 7 groups: Titles and labels, Neon and glow, Outline and 3D, Gradient and metal, Glitch and retro, Kinetic (motion), and Real estate.</p>
+    <ul>
+      <li>Click a style to add it at the playhead. Drag it on the preview to place it.</li>
+      <li>Select <b>Styled text</b> to edit everything on the right: weight, spacing, gradient or solid colour, outline, shadow, glow, 3D depth, glitch, background box, enter and exit animation, and loop motion (float, pulse, shake, neon flicker, rainbow).</li>
+      <li><b>Style presets</b> restyles the selected text in one tap. Your words and position stay.</li>
+      <li>Every text type, including the older titles and lower thirds, also has <b>Motion and loop</b> and rotation.</li>
+    </ul>
+
+    <h3 id="speed-focus">Focus mode: a big editor just for speed</h3>
+    <p>Want to work on the ramp without distractions? Focus mode turns the bottom of the screen into a wide speed editor. The preview stays on top so you see every change live. It works in Simple and Pro mode.</p>
+    <ol class="steps">
+      <li>Select a video clip, then click the <b>Focus</b> icon in the timeline toolbar (next to Speed). You can also use the <em>Focus on speed ramp</em> button in the right panel, <em>Tools → Speed ramp focus mode</em>, or search <code>focus</code>.</li>
+      <li>Pick a preset on the left, or shape the curve yourself.</li>
+      <li>Press <b>Play clip</b> to watch the result. Press <b>Done</b> (or <kbd>Esc</kbd>) to return to the timeline.</li>
+    </ol>
+    <figure><img src="guide/img/16-speed-focus.png" alt="Speed ramp focus mode with a wide curve editor" loading="lazy"><figcaption>1 = preset curves. 2 = the wide curve editor. 3 = Done. 4 = a summary: footage length, how long it plays, and the average speed.</figcaption></figure>
+    <ul>
+      <li><b>Click an empty spot</b> on the curve to add a keyframe. <b>Drag a dot</b> to change speed or timing. <b>Double-click a dot</b> to remove it.</li>
+      <li><b>+ Keyframe at playhead</b> adds a dot where the playhead is. Move the playhead first (drag the scrub bar), then click.</li>
+      <li><b>Reset to Normal</b> removes the ramp. <b>Reverse</b> plays the clip backwards.</li>
+      <li>The timeline is hidden while focus mode is open. It comes back when you click Done.</li>
+    </ul>
+
+    <h3 id="speed-other">Reverse, freeze and sound</h3>
+    <ul>
+      <li><b>Play in reverse</b> (Pro): plays the clip backwards. Great for drone pull-backs. The preview can stutter. The export is smooth.</li>
+      <li><b>Freeze frame here</b> (Pro): holds the frame under the playhead.</li>
+      <li><b>Clip sound</b> is muted when the clip is slowed or sped up a lot, or reversed. Music and voiceover keep playing.</li>
+    </ul>
+
+    <h2 class="sec" id="layout">Show, hide and resize panels</h2>
+    <p>Need more room for the preview? Hide a panel, or drag its edge.</p>
+    <h3>Show / hide buttons</h3>
+    <figure><img src="guide/img/06-view-toggles.png" alt="Three view buttons above the preview" loading="lazy"><figcaption>1 = Media panel. 2 = Inspector. 3 = Timeline. Teal means visible. A dim button with a line through the name means hidden.</figcaption></figure>
+    <p>You can also use the <b>small arrow tabs</b> on the edges of the preview, or <em>View</em> in the menu bar. They all do the same thing.</p>
+    <h3>Layout button</h3>
+    <figure><img src="guide/img/07-layout-popover.png" alt="Layout menu with preset layouts and checkboxes" loading="lazy"><figcaption>1 = preset layouts. 2 = checkboxes for each panel.</figcaption></figure>
+    <p>Presets: <b>Default</b>, <b>Focus</b> (preview and timeline only), <b>Media + preview</b>, <b>Preview + edit</b>, <b>No timeline</b>, <b>Preview only</b>. <em>Reset layout and sizes</em> puts everything back.</p>
+    <figure><img src="guide/img/13-focus-layout.png" alt="Focus layout with side panels hidden" loading="lazy"><figcaption>Focus layout. The arrow tabs (1, 2, 3) bring the hidden panels back.</figcaption></figure>
+    <h3>Resize by dragging</h3>
+    <figure><img src="guide/img/14-resize.png" alt="Resize handles between panels" loading="lazy"><figcaption>1 = drag this edge up or down to resize the timeline. 2 = drag this edge left or right to resize the left panel. The right panel works the same way.</figcaption></figure>
+    <p>Double-click an edge to reset it. Your layout and sizes are saved and come back next time.</p>
+
+    <h2 class="sec" id="right">Right panel</h2>
+    <ul>
+      <li><b>Edit</b>: settings for whatever is selected, such as a clip, text, caption or voiceover. With nothing selected it shows a short hint.</li>
+      <li><b>Export</b>: quality and export. Choosing Export at the top opens this tab.</li>
+      <li><b>Project</b>: project name, category, Save, Open, Save a copy and Download file. Work also autosaves while you edit, and older versions are kept.</li>
+    </ul>
+
+    <h2 class="sec" id="export">Export</h2>
+    <figure class="narrow"><img src="guide/img/12-export-tab.png" alt="Export tab with quality options and Export MP4 button" loading="lazy"><figcaption>1 = the Export tab. 2 = Export MP4.</figcaption></figure>
+    <ol class="steps">
+      <li>Choose a quality: <b>720p</b>, <b>1080p</b> or <b>4K</b>.</li>
+      <li>In Pro mode you can also choose the frame rate and the export method.</li>
+      <li>Click <b>Export MP4</b>. A progress bar shows. Keep the tab open until it finishes.</li>
+      <li>Want one picture? Use <b>Save this frame as PNG</b> to save the frame under the playhead.</li>
+    </ol>
+    <div class="box warn"><b>Careful</b>Do not close or switch away from the tab while exporting. Everything is processed on your computer, so closing the tab stops the export.</div>
+
+    <h2 class="sec" id="modes">Simple and Pro</h2>
+    <p>The <b>Simple / Pro</b> switch is at the top right. Simple shows the essentials. Pro adds keyframes and speed curves, colour sliders, custom speed, reverse, freeze frame, frame rate and fine text controls. Switch at any time. Your work stays.</p>
+
+    <h2 class="sec" id="keys">Shortcuts</h2>
+    <figure class="narrow"><img src="guide/img/15-shortcuts.png" alt="Keyboard shortcuts window" loading="lazy"><figcaption>Help → Keyboard shortcuts.</figcaption></figure>
+    <table>
+      <tr><th>Keys</th><th>Action</th></tr>
+      <tr><td><kbd>S</kbd></td><td>Split at the playhead</td></tr>
+      <tr><td><kbd>D</kbd></td><td>Duplicate the selected item</td></tr>
+      <tr><td><kbd>Delete</kbd></td><td>Delete the selected item</td></tr>
+      <tr><td><kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>Z</kbd></td><td>Undo</td></tr>
+      <tr><td><kbd>Shift</kbd> + <kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>Z</kbd></td><td>Redo</td></tr>
+      <tr><td><kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>S</kbd></td><td>Save the project</td></tr>
+      <tr><td><kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>K</kbd></td><td>Search tools</td></tr>
+      <tr><td><kbd>-</kbd> <kbd>+</kbd></td><td>Zoom the timeline</td></tr>
+    </table>
+
+    <h2 class="sec" id="faq">Troubleshooting</h2>
+    <details><summary>I cannot find a panel.</summary>It may be hidden. Open the <em>Layout</em> button at the top right and choose <em>Default</em>, or use <em>Reset layout and sizes</em>.</details>
+    <details><summary>The speed tools do nothing.</summary>Select a <b>video</b> clip first. Photos and text have no speed. Click the clip on the Clips track so it shows a yellow outline.</details>
+    <details><summary>The keyframe editor is missing.</summary>Switch to <b>Pro</b> mode, then choose a curve and click <em>Edit this curve with keyframes</em>.</details>
+    <details><summary>My clip got shorter or longer.</summary>That is normal. Faster parts shorten the clip and slower parts lengthen it. Choose <em>Normal</em> to go back.</details>
+    <details><summary>Undo went too far.</summary>Press Redo (<kbd>Shift</kbd> + <kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>Z</kbd>).</details>
+    <details><summary>Export is slow or fails.</summary>Use Chrome or Edge. Close other heavy tabs. Try 1080p instead of 4K. Keep the tab in front until it finishes.</details>
+    <details><summary>Is my work uploaded anywhere?</summary>No. The editor runs fully in your browser. Photos, videos, voice and brand files stay on your computer.</details>
+
+    <footer>Reel Studio runs in your browser with no cloud upload. <a href="index.html">Back to Home</a> · <a href="video.html">Open the video editor</a></footer>
+  </main>
+</div>
+
+<script>
+// highlight the current section in the contents list
+(function(){
+  var links=[].slice.call(document.querySelectorAll(".toc a")), map={};
+  links.forEach(function(a){map[a.getAttribute("href").slice(1)]=a});
+  var secs=[].slice.call(document.querySelectorAll("h2.sec, h3[id]")).filter(function(h){return map[h.id]});
+  function upd(){var y=window.scrollY+110,cur=null;secs.forEach(function(s){if(s.offsetTop<=y)cur=s});links.forEach(function(a){a.classList.remove("on")});if(cur)map[cur.id].classList.add("on")}
+  window.addEventListener("scroll",upd,{passive:true});upd();
+  // click a screenshot to enlarge it
+  document.addEventListener("click",function(e){
+    var im=e.target.closest&&e.target.closest("figure img");
+    if(!im)return;
+    var d=document.createElement("div");d.className="lb";d.innerHTML='<img alt="">';d.firstChild.src=im.src;d.firstChild.alt=im.alt;
+    d.addEventListener("click",function(){d.remove()});document.body.appendChild(d);
+  });
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"){var l=document.querySelector(".lb");if(l)l.remove()}});
+})();
+</script>
+</body>
+</html>

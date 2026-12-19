@@ -207,6 +207,25 @@ body{font-feature-settings:"ss01","tnum" 0;letter-spacing:-.003em}
 @keyframes rsClip{to{transform:scaleX(1)}}
 @keyframes rsHead{to{left:calc(100% - 2px)}}
 @keyframes rsName{to{opacity:1;transform:none}}
+
+/* top bar: compact and hide, so the editors get more room */
+.tabs a.guide-link{color:var(--sage);font:600 13px var(--sans);padding:7px 12px;border-radius:8px;text-decoration:none;white-space:nowrap}
+.tabs a.guide-link:hover{color:var(--lime);background:rgba(255,255,255,.06)}
+.bar-ctl{display:inline-flex;gap:2px;padding:3px;border-radius:10px;background:rgba(255,255,255,.1)}
+.bar-ctl button{width:30px;height:28px;border:0;border-radius:7px;background:none;color:var(--lime);display:grid;place-items:center;cursor:pointer}
+.bar-ctl button:hover,.bar-ctl button[aria-pressed="true"]{background:rgba(255,255,255,.22)}
+.tabs button,.tabs a.guide-link,#tabPopout{white-space:nowrap}
+@media (max-width:1560px){.bar .status{display:none}}
+html[data-bar="compact"]{--bar:40px}
+html[data-bar="compact"] .status,html[data-bar="compact"] .brand span.txt{display:none}
+html[data-bar="compact"] .bar{gap:12px}
+html[data-bar="compact"] .brand .mark{width:22px;height:26px}
+html[data-bar="compact"] .tabs button,html[data-bar="compact"] .tabs a.guide-link{padding:5px 10px}
+html[data-bar="hidden"]{--bar:0px}
+html[data-bar="hidden"] .bar{display:none}
+#barShow{position:fixed;top:0;right:96px;z-index:60;display:none;align-items:center;gap:5px;border:0;border-radius:0 0 9px 9px;background:#1b1d21;color:#f4f4f2;font:700 11px var(--sans);padding:1px 12px 2px;cursor:pointer;opacity:.7;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+#barShow:hover{opacity:1}
+html[data-bar="hidden"] #barShow{display:inline-flex}
 </style>
 </head>
 <body>
@@ -232,10 +251,12 @@ var done=function(){if(!s.isConnected)return;s.classList.add("out");setTimeout(f
     <button type="button" data-v="video" aria-pressed="false">Video editor</button>
     <button type="button" data-v="bgremover" aria-pressed="false">✂️ BG Remover</button>
     <button type="button" data-v="settings" aria-pressed="false">Brand settings</button>
+    <a class="guide-link" href="guide.html" target="_blank" rel="noopener" title="Step-by-step guide with screenshots">📖 Guide</a>
   </nav>
   <button type="button" id="tabPopout" class="btn sm" title="Open active editor in a new browser tab" style="margin-left:4px;padding:3px 8px;font-size:11px;display:none;align-items:center;gap:4px" aria-label="Open editor in new tab">
     <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>Full tab
   </button>
+  <span class="bar-ctl" role="group" aria-label="Top bar size"><button type="button" id="barCompact" title="Make the top bar smaller" aria-pressed="false"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9l8-5 8 5M4 15l8 5 8-5"/></svg></button><button type="button" id="barHide" title="Hide the top bar for more room"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button></span>
   <span class="theme-slot"></span>
   <div class="mode-sw" role="group" aria-label="Editing mode"><button type="button" data-m="simple">Simple</button><button type="button" data-m="pro">Pro</button></div>
   <span class="status" id="status">Everything stays on this computer</span>
@@ -768,6 +789,23 @@ buildCats(); buildGrid();
 try { const fl = sessionStorage.getItem("reelstudio-flash"); if (fl){ sessionStorage.removeItem("reelstudio-flash"); status(fl); } } catch(e) {}
 const start = location.hash.slice(1);
 if (GIRIKA.isFirstRun()) show("settings"); else show(["post","video","bgremover","settings"].includes(start) ? start : "home");
+</script>
+<button type="button" id="barShow" title="Show the top bar"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>Menu</button>
+<script>
+(function(){
+  var KEY="reelstudio-shell-bar",root=document.documentElement;
+  function set(m){ if(m!=="compact"&&m!=="hidden") m="normal"; if(m==="normal") root.removeAttribute("data-bar"); else root.dataset.bar=m;
+    try{localStorage.setItem(KEY,m)}catch(e){}
+    var c=document.getElementById("barCompact"); if(c){c.setAttribute("aria-pressed",String(m==="compact")); c.title=m==="compact"?"Make the top bar bigger":"Make the top bar smaller"}
+    // let the editors inside re-fit to their new height
+    setTimeout(function(){window.dispatchEvent(new Event("resize"));document.querySelectorAll("iframe.view").forEach(function(f){try{f.contentWindow.dispatchEvent(new Event("resize"))}catch(e){}})},60); }
+  var saved="normal"; try{saved=localStorage.getItem(KEY)||"normal"}catch(e){}
+  set(saved);
+  document.getElementById("barCompact").addEventListener("click",function(){ set(root.dataset.bar==="compact"?"normal":"compact"); });
+  document.getElementById("barHide").addEventListener("click",function(){ set("hidden"); });
+  document.getElementById("barShow").addEventListener("click",function(){ set("normal"); });
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&root.dataset.bar==="hidden") set("normal"); });
+})();
 </script>
 </body>
 </html>
