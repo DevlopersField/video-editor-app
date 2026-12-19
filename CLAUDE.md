@@ -10,13 +10,14 @@ Reel Studio is a browser-only video and social editor. There is no build step, n
 - Keep the old features working. Run a check after each change (see "How to test").
 - Keep chat replies short. The owner has ADHD and wants only the facts. Use `/caveman` and `/rtk` for terse replies and small command output.
 - The root `*.js` files (`brand`, `caption-presets`, `drone`, `mask-tracker`, `packs`, `rs-store`) are byte-identical copies of the files in `js/`. If you edit one, edit both.
+- Colours: the accent is mint (`--accent: #5EDDBA`, set in the `vn-mint` block of `video.html` and `pv-skin` of `post.html`). Use `var(--accent)` and `var(--on-accent)` for new UI. Do not hard-code yellow.
 - `.agents/` is unrelated reverse-engineering material. Leave it alone.
 - Never write personal details, such as the owner's email, into outside services or into files that get shared.
 
 ## Files
 - `index.html`: the home shell. It holds the brand bar, the tabs, and an iframe for each tool. The bar can be compacted or hidden (state key `reelstudio-shell-bar`; `Esc` brings it back). It has a Guide link.
 - `video.html`: the main editor (about 15k lines). Timeline, canvas, captions, plots, speed ramps, text, export.
-- `post.html`: social post and flyer editor.
+- `post.html`: social post and flyer editor (upgraded the same way, see below). It still loads Google Fonts from a CDN; that was already there.
 - `bg-remover.html`: background removal that runs on the device.
 - `guide.html` and `guide/img/*.png`: the user guide with screenshots. Update it when a feature is added.
 - `js/mediapipe/`: self-hosted WASM and models.
@@ -43,6 +44,16 @@ Other changes made inside the main script:
 - `RAMPS` gained `flashin`, `flashout` and `pulse`. `speedPresetGrid` and `speedKeyframeEditor` (with a `big` option) build the speed UI.
 - `commit()` and `restore()` in the history code flush a pending edit, so undo right after an edit works.
 - `fitCanvas` allows a smaller preview.
+
+## How `post.html` was upgraded
+Two blocks sit before `</body>`: `pv-skin` (CSS) and `pv-js` (script). They are additive. Nothing was removed.
+- Mint accent (`#5EDDBA`) replaces the yellow, in all themes. Dark is the default when no theme is saved. Hover, press and focus effects match the video editor.
+- Floating rounded cards for the left panel, preview and right panel (screens wider than 1180px only).
+- Every panel `.group` became a collapsible section (`.group.isec`) with a line icon that follows the accent colour. State is saved under `reelstudio-post-ui`. A sticky row of jump chips sits at the top of each panel.
+- Drag-resize for the left and right panels (CSS vars `--lw` and `--rw`; saved as `reelstudio-post--lw` and `reelstudio-post--rw`; double-click a handle to reset).
+- Hide or show each panel with the toggle buttons in the preview header, the screen-edge tabs, or the Focus button (hides both). Saved under `reelstudio-post-layout`. The grid places the panels in explicit columns, so a hidden panel never shifts the preview.
+- Header search (`Ctrl` or `⌘` + `K`) finds sections and buttons by their text. A mint Export button jumps to the Export section.
+- The `isec` section icons are inline SVG with `currentColor`, so they follow the theme. The same icon set is used in the video editor's right panel.
 
 ## Speed ramp model
 A ramp preset is a list of `[progress, speed]` points over one continuous clip. `speedMap` builds a cumulative table. `recalcDur` sets the clip length from the average speed. `ramp:"custom"` uses `customPts`; `_rampRev` is the cache key and `_lastRamp` is the seed preset.

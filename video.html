@@ -8233,12 +8233,12 @@ function drawStageUI(c, t){
     if (SE.guides.v != null){ c.beginPath(); c.moveTo(SE.guides.v, 0); c.lineTo(SE.guides.v, H); c.stroke(); }
     if (SE.guides.h != null){ c.beginPath(); c.moveTo(0, SE.guides.h); c.lineTo(W, SE.guides.h); c.stroke(); } }
   const r = selRect(t);
-  if (r && (selected.type === "caption" || selected.type === "clip")){ c.setLineDash([12 * u, 8 * u]); c.strokeStyle = "#F2C230"; c.lineWidth = 3 * u; c.strokeRect(r.x - 12 * u, r.y - 12 * u, r.w + 24 * u, r.h + 24 * u); }
+  if (r && (selected.type === "caption" || selected.type === "clip")){ c.setLineDash([12 * u, 8 * u]); c.strokeStyle = "#5EDDBA"; c.lineWidth = 3 * u; c.strokeRect(r.x - 12 * u, r.y - 12 * u, r.w + 24 * u, r.h + 24 * u); }
   /* words picked in the word editor */
   if (selected && selected.type === "caption" && WSE.key === "cap:" + selected.item.id && WSE.sel.length){ c.setLineDash([]); c.strokeStyle = "#FF4FA3"; c.lineWidth = 3 * u;
     (WS_BOX.get(selected.item) || []).forEach(q => { if (WSE.sel.includes(q.wi)){ c.beginPath(); c.roundRect(q.x - 6 * u, q.y - 4 * u, q.w + 12 * u, q.h + 8 * u, 8 * u); c.stroke(); } }); }
   if (r && seTarget()){ c.setLineDash([]); c.fillStyle = "#FFFFFF"; c.strokeStyle = C.slate; c.lineWidth = 3 * u; c.beginPath(); c.arc(r.x + r.w, r.y + r.h, 13 * u, 0, Math.PI * 2); c.fill(); c.stroke(); }
-  if (selected && selected.type === "clip" && frameClip(selected.item) && t >= selected.item._start && t <= selected.item._start + selected.item.dur){ c.setLineDash([]); c.strokeStyle = "#F2C230"; c.lineWidth = 6 * u; c.strokeRect(3 * u, 3 * u, W - 6 * u, H - 6 * u); }
+  if (selected && selected.type === "clip" && frameClip(selected.item) && t >= selected.item._start && t <= selected.item._start + selected.item.dur){ c.setLineDash([]); c.strokeStyle = "#5EDDBA"; c.lineWidth = 6 * u; c.strokeRect(3 * u, 3 * u, W - 6 * u, H - 6 * u); }
   c.restore();
 }
 
@@ -14844,7 +14844,10 @@ html.embedded .vl-btn{height:28px}
 #inspector .isec > summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:11px 14px;user-select:none}
 #inspector .isec > summary::-webkit-details-marker{display:none}
 #inspector .isec > summary:hover{background:var(--soft)}
-#inspector .isec > summary .ico{flex:0 0 auto;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:14px;background:var(--soft)}
+#inspector .isec > summary .ico{flex:0 0 auto;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent)}
+#inspector .isec .ico svg,#inspector .isec-nav .ci svg{width:15px;height:15px;display:block}
+#inspector .isec-nav .ci{display:inline-flex;color:var(--accent)}
+#inspector .isec-nav button.on .ci{color:var(--on-accent)}
 #inspector .isec > summary h2{margin:0!important;font:700 14px var(--sans)!important;color:var(--heading);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #inspector .isec > summary .chev2{flex:0 0 auto;width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .15s;margin-right:4px}
 #inspector .isec[open] > summary .chev2{transform:rotate(-135deg)}
@@ -14857,6 +14860,16 @@ html.embedded .vl-btn{height:28px}
 #inspector .isec-nav button{border:1px solid var(--line);background:var(--soft);color:var(--muted);border-radius:999px;padding:5px 11px;font:600 12px var(--sans);cursor:pointer;display:inline-flex;gap:6px;align-items:center}
 #inspector .isec-nav button:hover{color:var(--heading);border-color:var(--accent)}
 #inspector .isec-nav button.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.rs-arr{flex:0 0 28px;width:28px;height:28px;position:sticky;z-index:3;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--heading);cursor:pointer;padding:0;font:700 17px/1 var(--sans);display:grid;place-items:center;box-shadow:0 0 10px 6px var(--surface)}
+.rs-arr.l{left:0;margin-right:-28px}
+.rs-arr.r{right:0;margin-left:-28px}
+.rs-arr:hover{background:var(--mint-grad);color:var(--on-accent);border-color:transparent}
+.rs-arr[hidden]{display:none}
+.pv-nav,.isec-nav{cursor:grab}
+#inspector .isec-nav .rs-arr{position:sticky}
+.pv-nav .rs-arr,#inspector .isec-nav .rs-arr{flex:0 0 28px!important;width:28px;height:28px;padding:0!important;display:grid!important;place-items:center;background:var(--surface)!important;color:var(--heading)!important;border:1px solid var(--line)!important;border-radius:999px!important;font:700 17px/1 var(--sans)!important}
+.pv-nav .rs-arr:hover,#inspector .isec-nav .rs-arr:hover{background:var(--mint-grad)!important;color:var(--on-accent)!important;border-color:transparent!important}
+.pv-nav .rs-arr[hidden],#inspector .isec-nav .rs-arr[hidden]{display:none!important}
 #inspector .isec-nav .isec-all{background:none;border-style:dashed}
 #inspector .isec .cs-panel{margin:8px 0}
 #inspector .isec .hint:first-child{margin-top:0}
@@ -14865,6 +14878,24 @@ html.embedded .vl-btn{height:28px}
 <script id="vn-insp-js">
 (function(){
   const insp = document.getElementById("inspector"); if (!insp || window.__vnInsp) return; window.__vnInsp = true;
+
+  /* scrollable chip row: wheel, drag and left/right arrows */
+  function rowScroll(nav){
+    if (!nav || nav.__rs) return; nav.__rs = true;
+    const mkb = d => { const b = document.createElement("button"); b.type = "button"; b.className = "rs-arr " + (d < 0 ? "l" : "r"); b.setAttribute("aria-label", d < 0 ? "Scroll left" : "Scroll right"); b.title = d < 0 ? "Scroll left" : "Scroll right"; b.textContent = d < 0 ? "‹" : "›";
+      b.addEventListener("click", e => { e.stopPropagation(); nav.scrollBy({ left:d * Math.max(120, nav.clientWidth * .6), behavior:"smooth" }); }); return b; };
+    const L = mkb(-1), R = mkb(1); nav.insertBefore(L, nav.firstChild); nav.appendChild(R);
+    const upd = () => { const max = nav.scrollWidth - nav.clientWidth; L.hidden = nav.scrollLeft < 4; R.hidden = max < 4 || nav.scrollLeft > max - 4; };
+    nav.addEventListener("scroll", upd, { passive:true });
+    nav.addEventListener("wheel", e => { if (nav.scrollWidth > nav.clientWidth + 2 && Math.abs(e.deltaY) > Math.abs(e.deltaX)){ nav.scrollLeft += e.deltaY; e.preventDefault(); } }, { passive:false });
+    let sx = 0, sl = 0, down = false, moved = false;
+    nav.addEventListener("pointerdown", e => { if (e.target.closest(".rs-arr") || e.button) return; down = true; moved = false; sx = e.clientX; sl = nav.scrollLeft; });
+    window.addEventListener("pointermove", e => { if (!down) return; const dx = e.clientX - sx; if (Math.abs(dx) > 5) moved = true; if (moved) nav.scrollLeft = sl - dx; });
+    window.addEventListener("pointerup", () => { down = false; });
+    nav.addEventListener("click", e => { if (moved){ e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
+    try { new ResizeObserver(upd).observe(nav); } catch(e) {}
+    requestAnimationFrame(upd); setTimeout(upd, 250); setTimeout(upd, 900);
+  }
   const KEY = "reelstudio-insp-open";
   let st = {}; try { st = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch(e) {}
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e) {} };
@@ -14875,9 +14906,11 @@ html.embedded .vl-btn{height:28px}
   const MARK_VIDEO = [[/^Original length|^Start at/, "Trim", "✂️", true], [/^Clip sound/, "Sound", "🔊", true], [/^Move earlier/, "Clip actions", "🧰", true]];
   const MARK_PLOT = [[/^Size to show/, "Size and name", "📏", true], [/^Line colour/, "Line and fill colour", "🎨", false]];
   const isCard = n => n.tagName === "DETAILS" || /(^|\s)(cs-panel|acc-card)(\s|$)/.test(n.className || "");
+  const SV = {"format": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"5\" y=\"3\" width=\"14\" height=\"18\" rx=\"2\"/></svg>", "layout": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M3 9h18M9 21V9\"/></svg>", "templates": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"14\" y=\"14\" width=\"7\" height=\"7\" rx=\"1\"/></svg>", "caption": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 6h16M4 12h10M4 18h14\"/></svg>", "edit": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 3l14 8-6 2-2 6z\"/></svg>", "photo": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><circle cx=\"9\" cy=\"10\" r=\"1.8\"/><path d=\"M21 16l-5-5-8 8\"/></svg>", "pin": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z\"/><circle cx=\"12\" cy=\"10\" r=\"2.5\"/></svg>", "text": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 6V4h14v2M12 4v16M9 20h6\"/></svg>", "palette": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4-4-8-9-8z\"/><circle cx=\"7.5\" cy=\"11\" r=\"1\"/><circle cx=\"10\" cy=\"7\" r=\"1\"/><circle cx=\"15\" cy=\"7\" r=\"1\"/></svg>", "size": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 18l5-12 5 12M5 14h6M15 18l3.5-8 3.5 8M16.5 15h4\"/></svg>", "tag": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 12l-8 8-9-9V3h8z\"/><circle cx=\"7.5\" cy=\"7.5\" r=\"1.2\"/></svg>", "drop": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z\"/></svg>", "export": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 4v11M7 11l5 5 5-5M4 20h16\"/></svg>", "trim": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"6\" cy=\"6\" r=\"2.5\"/><circle cx=\"6\" cy=\"18\" r=\"2.5\"/><path d=\"M8 7.5L20 18M8 16.5L20 6\"/></svg>", "sound": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 9v6h4l5 4V5L8 9z\"/><path d=\"M16.5 8.5a5 5 0 0 1 0 7\"/></svg>", "bolt": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M13 2L4 14h7l-1 8 9-12h-7z\"/></svg>", "spot": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2\"/></svg>", "region": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 7l5-3 6 3 5-3v13l-5 3-6-3-5 3z\"/></svg>", "person": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"8\" r=\"3.5\"/><path d=\"M5 20a7 7 0 0 1 14 0\"/></svg>", "swap": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 7h12l-3-3M20 17H8l3 3\"/></svg>", "sliders": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12\"/><circle cx=\"16\" cy=\"6\" r=\"2\"/><circle cx=\"10\" cy=\"12\" r=\"2\"/><circle cx=\"18\" cy=\"18\" r=\"2\"/></svg>", "ruler": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 17L17 3l4 4L7 21z\"/><path d=\"M8 12l2 2M11 9l2 2M14 6l2 2\"/></svg>", "def": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"4\"/></svg>"}, LBL = {"Trim": "trim", "Sound": "sound", "Speed": "bolt", "Colour and frame": "palette", "Text on this clip": "text", "Plot highlight": "pin", "Spotlight a spot": "spot", "Highlight a region": "region", "Cutout highlight": "person", "Transition": "swap", "Clip actions": "sliders", "Size and name": "ruler", "Line and fill colour": "drop"};
+  const svgFor = l => SV[LBL[l] || "def"];
   function build(label, icon, open, nodes, h2){
     const d = document.createElement("details"); d.className = "isec"; d.dataset.k = label; d.open = label in st ? !!st[label] : !!open;
-    const sm = document.createElement("summary"), ic = document.createElement("span"); ic.className = "ico"; ic.textContent = icon; sm.appendChild(ic);
+    const sm = document.createElement("summary"), ic = document.createElement("span"); ic.className = "ico"; ic.innerHTML = svgFor(label); sm.appendChild(ic);
     if (h2){ h2.textContent = label; sm.appendChild(h2); h2.removeAttribute("style"); } else { const t = document.createElement("h2"); t.textContent = label; sm.appendChild(t); }
     const chev = document.createElement("span"); chev.className = "chev2"; sm.appendChild(chev);
     const body = document.createElement("div"); body.className = "isec-body"; nodes.forEach(n => body.appendChild(n));
@@ -14907,11 +14940,11 @@ html.embedded .vl-btn{height:28px}
     const secs = groups.map(g => { const d = build(g.label, g.icon, g.open, g.nodes, g.h2); frag.appendChild(d); return d; });
     // anything that came after a card in the plot panel stays below the sections
     tail.forEach(n => frag.appendChild(n)); insp.appendChild(frag);
-    secs.forEach(d => { const b = document.createElement("button"); b.type = "button"; b.innerHTML = d.querySelector(".ico").textContent + " " + d.dataset.k; b.title = "Jump to " + d.dataset.k;
+    secs.forEach(d => { const b = document.createElement("button"); b.type = "button"; b.innerHTML = "<span class=\"ci\">" + d.querySelector(".ico").innerHTML + "</span>"; b.appendChild(document.createTextNode(" " + d.dataset.k)); b.title = "Jump to " + d.dataset.k;
       b.addEventListener("click", () => { d.open = true; d.scrollIntoView({ block:"start", behavior:"smooth" }); d.classList.add("flash-sec"); setTimeout(() => d.classList.remove("flash-sec"), 1200); }); nav.appendChild(b); });
     const all = document.createElement("button"); all.type = "button"; all.className = "isec-all"; all.textContent = "Collapse all";
     all.addEventListener("click", () => { const anyOpen = secs.some(d => d.open); secs.forEach(d => { d.open = !anyOpen; }); all.textContent = anyOpen ? "Expand all" : "Collapse all"; });
-    nav.appendChild(all); syncNav();
+    nav.appendChild(all); syncNav(); rowScroll(nav);
   }
   function syncNav(){ const nav = insp.querySelector(":scope > .isec-nav"); if (!nav) return; const secs = [...insp.querySelectorAll(":scope > .isec")]; [...nav.querySelectorAll("button:not(.isec-all)")].forEach((b, i) => b.classList.toggle("on", !!secs[i] && secs[i].open)); }
   let busy = false; new MutationObserver(() => { if (busy) return; busy = true; try { organise(); } catch(e) {} busy = false; }).observe(insp, { childList:true });
@@ -14921,5 +14954,60 @@ html.embedded .vl-btn{height:28px}
   Element.prototype.scrollIntoView = function(){ try { const d = this.closest && this.closest("#inspector .isec"); if (d && !d.open) d.open = true; } catch(e) {} return prev.apply(this, arguments); };
 })();
 </script>
+<style id="vn-mint">
+/* mint accent (matches the Export button) replaces the old yellow */
+:root,:root[data-theme="dark"],:root[data-theme="light"],:root[data-theme="system"]{--accent:#5EDDBA;--on-accent:#062a21;--clay:#5EDDBA;--clay-lt:#7FE8CA;--mint:#5EDDBA;--mint-2:#3FC3A0;--mint-grad:linear-gradient(135deg,#7CE9CB,#43C6A3)}
+:root[data-theme="dark"]{--deodar:#5EDDBA}
+@media (prefers-color-scheme:dark){:root[data-theme="system"]{--deodar:#5EDDBA}}
+.blk.sel,.blk.sel:hover{border-color:var(--accent)!important;box-shadow:0 0 0 2px rgba(94,221,186,.4)!important}
+/* filled mint: primary buttons, selected chips and cards, Export */
+.btn.primary,.btn.primary:hover,.chip[aria-pressed="true"],.ramp-card[aria-pressed="true"],.fx-tile[aria-pressed="true"] span,.vm-export,.clip-plus,.vn-rail button[aria-selected="true"].filled{background-image:var(--mint-grad)}
+.chip[aria-pressed="true"],.ramp-card[aria-pressed="true"],.btn.primary{color:var(--on-accent)!important;border-color:transparent!important;font-weight:700}
+.ramp-card[aria-pressed="true"] svg path{stroke:var(--on-accent)}
+.vm-export{background:var(--mint-grad)!important;color:var(--on-accent)!important;border:0!important;border-radius:12px!important;font-weight:800!important;padding:8px 20px!important;box-shadow:0 2px 10px rgba(94,221,186,.25);transition:transform .12s,box-shadow .15s,filter .15s}
+.vm-export:hover{filter:brightness(1.06);transform:translateY(-1px);box-shadow:0 6px 18px rgba(94,221,186,.4)}
+.vm-export:active{transform:translateY(0) scale(.98)}
+/* hover, press and focus feedback everywhere */
+.btn,.chip,.tbtn,.tr-btn,.ramp-card,.tpl-card,.vm-btn,.vn-rail button,.vr-tabs button,.isec-nav button,.tfx-bar button,.tfx-looks button,.vm-pop button,.vs-box,.vn-toolbar .btn,.vt-seg button,.edge-tab,.tl-labels div,.isec > summary{transition:background-color .15s,border-color .15s,color .15s,transform .12s,box-shadow .15s,filter .15s}
+.btn:hover:not(:disabled):not(.primary),.tbtn:hover:not(:disabled),.vn-toolbar .btn:hover:not(:disabled){background:color-mix(in srgb,var(--accent) 13%,var(--soft));border-color:color-mix(in srgb,var(--accent) 65%,var(--line));color:var(--heading);transform:translateY(-1px);box-shadow:0 4px 14px rgba(0,0,0,.28)}
+.btn.primary:hover:not(:disabled){filter:brightness(1.07);transform:translateY(-1px);box-shadow:0 6px 16px rgba(94,221,186,.35)}
+.btn:active:not(:disabled),.tbtn:active:not(:disabled),.chip:active,.ramp-card:active,.tpl-card:active{transform:translateY(0) scale(.97);box-shadow:none}
+.chip:hover:not([aria-pressed="true"]):not(:disabled){background:color-mix(in srgb,var(--accent) 12%,var(--soft));border-color:color-mix(in srgb,var(--accent) 65%,var(--line));color:var(--heading);transform:translateY(-1px)}
+.chip[aria-pressed="true"]:hover,.ramp-card[aria-pressed="true"]:hover{filter:brightness(1.06)}
+.ramp-card:hover:not([aria-pressed="true"]),.tpl-card:hover{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 9%,var(--soft));transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.3)}
+.vn-rail button:hover:not([aria-selected="true"]){color:var(--heading);background:color-mix(in srgb,var(--accent) 10%,transparent);border-radius:8px}
+.vr-tabs button:hover:not([aria-selected="true"]){color:var(--heading);background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.vn-rail button[aria-selected="true"],.vr-tabs button[aria-selected="true"]{color:var(--accent)!important;border-bottom-color:var(--accent)!important;background:none!important}
+.isec-nav button:hover,.tfx-bar button:hover:not([aria-pressed="true"]),.tfx-looks button:hover{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--soft));color:var(--heading)}
+.tfx-bar button[aria-pressed="true"],.isec-nav button.on{background-image:var(--mint-grad);color:var(--on-accent);border-color:transparent}
+#inspector .isec > summary:hover,.tl-labels div:hover{background:color-mix(in srgb,var(--accent) 9%,var(--soft))}
+.vm-btn:hover,.vm-btn[aria-expanded="true"]{background:rgba(94,221,186,.16)}
+.vm-pop button:hover:not(:disabled){background:rgba(94,221,186,.16)}
+.vs-box:hover,.vs-box:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px rgba(94,221,186,.18)}
+.edge-tab:hover{background:var(--accent);color:var(--on-accent)}
+.slider input[type=range],input[type=range]{accent-color:var(--accent)}
+input:not([type=range]):not([type=checkbox]):hover,select:hover,textarea:hover{border-color:color-mix(in srgb,var(--accent) 55%,var(--line))}
+input:not([type=range]):not([type=checkbox]):focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(94,221,186,.2);outline:none}
+.vt-seg button[aria-pressed="true"]{background:rgba(94,221,186,.2);color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent)!important;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.btn,.chip,.tbtn,.ramp-card,.tpl-card,.vm-export{transition:none!important;transform:none!important}}
+</style>
+<style id="rs-hover">
+/* one hover system for every button, chip and card: flat, readable, no brown, no jumping */
+.btn.primary,.btn.primary:hover,.btn.primary:focus,.btn.primary:active{background:var(--mint-grad)!important;color:var(--on-accent)!important;border-color:transparent!important}
+.btn.primary:hover:not(:disabled){filter:brightness(1.08);box-shadow:0 4px 14px rgba(94,221,186,.3)!important;transform:none!important}
+.btn.primary:active:not(:disabled){filter:brightness(.93);box-shadow:none!important;transform:none!important}
+.btn:not(.primary):hover:not(:disabled),.tbtn:hover:not(:disabled),label.btn.upload:hover{background:color-mix(in srgb,var(--heading) 9%,var(--soft))!important;border-color:color-mix(in srgb,var(--accent) 55%,var(--line))!important;color:var(--heading)!important;box-shadow:none!important;transform:none!important}
+.btn:not(.primary):active:not(:disabled),.tbtn:active:not(:disabled){background:color-mix(in srgb,#000 14%,var(--soft))!important;transform:none!important}
+.chip:not([aria-pressed="true"]):hover:not(:disabled){background:color-mix(in srgb,var(--heading) 9%,var(--soft))!important;border-color:color-mix(in srgb,var(--accent) 55%,var(--line))!important;color:var(--heading)!important;transform:none!important}
+.chip[aria-pressed="true"]:hover{filter:brightness(1.07);transform:none!important}
+.chip:active{transform:none!important;filter:brightness(.94)}
+.ramp-card:hover:not([aria-pressed="true"]),.tpl-card:hover,.ltile:hover,.add-grid button:hover,.add-row button:hover{background:color-mix(in srgb,var(--heading) 7%,var(--soft))!important;border-color:var(--accent)!important;transform:none!important;box-shadow:none!important}
+.ramp-card:active,.tpl-card:active{transform:none!important}
+.fmt:hover:not([aria-pressed="true"]){background:color-mix(in srgb,var(--heading) 7%,transparent)!important}
+.vn-rail button:hover:not([aria-selected="true"]),.vr-tabs button:hover:not([aria-selected="true"]){background:color-mix(in srgb,var(--heading) 8%,transparent)!important;color:var(--heading)!important}
+.vm-btn:hover,.vm-pop button:hover:not(:disabled),.pv-list button:hover,.pv-nav button:hover:not(.on),.isec-nav button:hover:not(.on),.tfx-bar button:hover:not([aria-pressed="true"]),.tfx-looks button:hover{background:color-mix(in srgb,var(--heading) 9%,transparent)!important;color:var(--heading)}
+.edge-tab:hover,.pv-edge:hover,.rs-edge:hover{background:var(--mint-grad)!important;color:var(--on-accent)!important}
+</style>
 </body>
 </html>
